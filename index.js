@@ -302,11 +302,14 @@ function inline(text) {
   if (!text) return '';
   text = sanitiseText(text);
   return String(text)
+    // Preserve explicit line breaks: <br>, <br/>, <br />
+    .replace(/<br\s*\/?>/gi, '{{BR}}')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
     .replace(/`(.+?)`/g, '<code>$1</code>')
     .replace(/\{\{CIRCLE\}\}/g, '&#9679;')
+    .replace(/\{\{BR\}\}/g, '<br>')
     .replace(/&amp;nbsp;/g, '&nbsp;');
 }
 
