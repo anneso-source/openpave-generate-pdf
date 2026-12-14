@@ -58,7 +58,7 @@ pave run generate-pdf dark generate -i content.json -o proposal.pdf --client-log
 # Light theme (C&R branded)
 pave run generate-pdf light sample -o content.json
 pave run generate-pdf light generate -i content.json -o doc.pdf --logo2 client-logo.png --open
-pave run generate-pdf light generate -i content.json -o doc.pdf --logo2 towngas.png --accent "#2459BB" --open
+pave run generate-pdf light generate -i content.json -o doc.pdf --logo2 sample-logo.png --accent "#2459BB" --open
 
 # HTML preview (no Puppeteer needed)
 pave run generate-pdf light preview -i content.json --logo2 client.png
